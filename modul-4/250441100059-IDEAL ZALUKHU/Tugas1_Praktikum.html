@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>BzMe</title>
+</head>
+
+<body id="body" class="bg-white text-black transition-colors duration-300">
+
+<div id="signupModal" class="fixed hidden inset-0 z-50 items-center justify-center bg-black/50">
+    <div class="bg-white rounded-4xl shadow-2xl w-full max-w-md mx-4 p-8 relative">
+
+        <button onclick="closeModal()"
+            class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-3xl font-bold leading-none">
+            &times;
+        </button>
+
+        <h2 class="flex justify-center text-3xl font-bold text-gray-900 mb-6">Sign Up</h2>
+
+        <div id="signupForm">
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                <input id="fullname" type="text" placeholder="Masukkan nama lengkap anda"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] transition-colors">
+                <p id="err-fullname" class="text-red-500 text-xs mt-1 hidden">Full name is required.</p>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Alamat Email</label>
+                <input id="email" type="text" placeholder="nama@email.com"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] transition-colors">
+                <p id="err-email" class="text-red-500 text-xs mt-1 hidden">Enter a valid email address.</p>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Kata Sandi</label>
+                <input id="password" type="password" placeholder="Minimal 8 karakter"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] transition-colors">
+                <p id="err-password" class="text-red-500 text-xs mt-1 hidden">Password must be at least 8 characters.</p>
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Konfirmasi Kata Sandi</label>
+                <input id="confirmPassword" type="password" placeholder="Konfirmasi ulang kata sandi"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] transition-colors">
+                <p id="err-confirmPassword" class="text-red-500 text-xs mt-1 hidden">Passwords do not match.</p>
+            </div>
+            <button onclick="validateSignup()"
+                class="w-full bg-[#FF9335] hover:bg-[#e07d28] text-white font-semibold py-3 rounded-lg transition-colors">
+                Daftar
+            </button>
+            <p class="text-center text-sm text-gray-400 mt-4">
+                Sudah punya akun?
+                <a href="#" class="text-[#8A38F5] font-semibold">Masuk</a>
+            </p>
+        </div>
+
+        <div id="successMsg" class="hidden text-center py-6">
+            <div class="text-5xl mb-4">🎉</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Berhasil!</h3>
+            <p class="text-gray-400 text-sm mb-6">Selamat Datang di halaman Kami.</p>
+            <button onclick="closeModal()"
+                class="bg-[#FF9335] hover:bg-[#e07d28] text-white font-semibold px-8 py-3 rounded-lg">
+                Get Started
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="contactModal" class="fixed hidden inset-0 z-50 items-center justify-center bg-black/50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden">
+
+        <div class="bg-[#FF9335] px-5 py-4 flex items-center justify-between">
+            <h2 class="text-white font-semibold text-base">Kirim Pesan</h2>
+            <button onclick="closeContactModal()" class="text-white text-2xl leading-none">&times;</button>
+        </div>
+
+        <div class="p-5 flex flex-col gap-3" id="contactForm">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Nama</label>
+                <input id="c-name" type="text" placeholder="Nama lengkap"
+                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] bg-gray-50">
+                <p id="err-name" class="text-red-400 text-xs mt-1 hidden">Nama wajib diisi.</p>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Email</label>
+                <input id="c-email" type="text" placeholder="nama@email.com"
+                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] bg-gray-50">
+                <p id="err-cemail" class="text-red-400 text-xs mt-1 hidden">Masukkan email yang valid.</p>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Pesan</label>
+                <textarea id="c-msg" rows="4" placeholder="Tulis pesanmu di sini..."
+                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#FF9335] bg-gray-50 resize-none"></textarea>
+                <p id="err-msg" class="text-red-400 text-xs mt-1 hidden">Pesan wajib diisi.</p>
+            </div>
+            <button onclick="submitContact()"
+                class="w-full bg-[#FF9335] hover:bg-[#e07d28] text-white font-semibold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 17 17" fill="none"><path d="M2 8.5l13-6.5-6.5 13-2-5.5-4.5-1z" fill="white"/></svg>
+                Kirim Pesan
+            </button>
+        </div>
+
+        <div id="contactSuccess" class="hidden text-center p-8">
+            <div class="w-14 h-14 rounded-full bg-[#FF9335] flex items-center justify-center mx-auto mb-3">
+                <svg class="w-7 h-7" viewBox="0 0 26 26" fill="none"><path d="M5 13l6 6 10-11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="font-semibold text-gray-800 mb-1">Pesan Terkirim!</h3>
+            <p class="text-gray-400 text-sm mb-5">Terima kasih! Kami akan segera menghubungi kamu.</p>
+            <button onclick="closeContactModal()" class="bg-[#FF9335] hover:bg-[#e07d28] text-white font-semibold px-8 py-2.5 rounded-xl text-sm transition-colors">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<nav id="navbar" class="p-3 bg-white">
+    <div class="max-w-[1200px] mx-auto px-4 flex justify-between items-center">
+        <div class="items-center flex space-x-6">
+            <img src="ASSET/UTS/Logo.png" class="h-16">
+            <span class="font-bold text-4xl text-[#8A38F5] dk-text-white">BzMe</span>
+        </div>
+        <div class="flex items-center space-x-16">
+            <a href="#Home"     class="font-bold text-2xl text-[#FFD47D] dk-text-white">Home</a>
+            <a href="#About"    class="font-bold text-2xl text-[#8A38F5] dk-text-white">About</a>
+            <a href="#Services" class="font-bold text-2xl text-[#8A38F5] dk-text-white">Services</a>
+            <a href="#Contact"  class="font-bold text-2xl text-[#8A38F5] dk-text-white">Contact</a>
+            <a href="#Blog"     class="font-bold text-2xl text-[#8A38F5] dk-text-white">Blog</a>
+            <button onclick="openModal()"
+                class="bg-[#FF9335] w-40 h-12 text-white text-2xl font-semibold rounded-xl shadow-[0_0_12px_rgba(0,0,0,0.15)]">
+                Sign Up
+            </button>
+           
+            <button onclick="toggleDark()" id="themeBtn" title="Toggle dark mode"
+                class="relative w-14 h-7 rounded-full bg-gray-200 transition-colors duration-300 focus:outline-none">
+                <span id="thumbIcon"
+                    class="absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-sm transition-transform duration-200"></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section id="Home" class="py-8 px-6">
+    <div class="max-w-[1200px] mx-auto flex justify-between items-center p-6 gap-16">
+        <div class="space-y-4">
+            <h1 class="font-bold text-6xl text-gray-900 dk-text-white">We Create</h1>
+            <h1 class="font-bold text-6xl">
+                <span class="text-[#8A38F5] dk-text-white">Solutions</span>
+                <span class="text-gray-900 dk-text-white"> For</span>
+            </h1>
+            <span class="flex font-bold text-6xl text-gray-900 dk-text-white">Your Business</span>
+            <p class="max-w-lg text-gray-500 font-bold text-xl dk-text-white">
+                We provide intelligent technology solution to optimize efficiency and accelerate the growth of your business operations.
+            </p>
+            <button class="bg-[#FF9335] w-56 h-12 text-white text-2xl font-semibold rounded-xl shadow-[0_0_12px_rgba(0,0,0,0.15)]">
+                Get Started
+            </button>
+        </div>
+        <div>
+            <img src="ASSET/UTS/1.png" class="w-[500px]">
+        </div>
+    </div>
+
+    <div class="py-20">
+        <div class="space-y-6">
+            <h1 class="flex items-center justify-center font-bold text-5xl gap-3">
+                <span class="text-gray-900 dk-text-white">We provide The Best</span>
+                <span class="text-[#8A38F5] dk-text-white">Services</span>
+            </h1>
+            <p class="flex justify-center">
+                <span class="max-w-3xl text-gray-500 text-xl text-center dk-text-white">
+                    We deliver high-quality technology services specifically designed to enhance your business productivity and scalability in a sustainable way.
+                </span>
+            </p>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-4 gap-8 items-center text-2xl mt-16">
+            <div class="dk-card rounded-xl shadow-[0_0_15px_rgba(138,56,245,0.5)] h-64 p-5 space-y-3">
+                <img src="ASSET/UTS/icon 1.png" class="w-14 bg-[#FFD47D] rounded-full">
+                <h1 class="font-bold text-gray-900 dk-text-white">Seo/Sem</h1>
+                <p class="text-xs text-gray-600 font-semibold dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                <button class="block mx-auto text-[#FFD47D] text-sm font-semibold bg-[#8A38F5] w-32 h-10 rounded-xl">Click Here</button>
+            </div>
+            <div class="dk-card rounded-xl shadow-[0_0_15px_rgba(138,56,245,0.5)] h-64 p-5 space-y-3">
+                <img src="ASSET/UTS/icon 1.png" class="w-14 bg-[#FFD47D] rounded-full">
+                <h1 class="font-bold text-gray-900 dk-text-white">Viral Campaign</h1>
+                <p class="text-xs text-gray-600 font-semibold dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                <button class="block mx-auto text-[#FFD47D] text-sm font-semibold bg-[#8A38F5] w-32 h-10 rounded-xl">Click Here</button>
+            </div>
+            <div class="dk-card rounded-xl shadow-[0_0_15px_rgba(138,56,245,0.5)] h-64 p-5 space-y-3">
+                <img src="ASSET/UTS/icon 2.png" class="w-14 bg-[#FFD47D] rounded-full">
+                <h1 class="font-bold text-gray-900 dk-text-white">Marketing</h1>
+                <p class="text-xs text-gray-600 font-semibold dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                <button class="block mx-auto text-[#FFD47D] text-sm font-semibold bg-[#8A38F5] w-32 h-10 rounded-xl">Click Here</button>
+            </div>
+            <div class="dk-card rounded-xl shadow-[0_0_15px_rgba(138,56,245,0.5)] h-64 p-5 space-y-3">
+                <img src="ASSET/UTS/icon 3.png" class="w-14 bg-[#FFD47D] rounded-full">
+                <h1 class="font-bold text-gray-900 dk-text-white">Others</h1>
+                <p class="text-xs text-gray-600 font-semibold dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+                <button class="block mx-auto text-[#FFD47D] text-sm font-semibold bg-[#8A38F5] w-32 h-10 rounded-xl">Click Here</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="About" class="py-20 h-[650px]" style="background-color: #FFD47D;">
+    <div class="max-w-[1200px] mx-auto flex gap-10">
+        <img src="ASSET/UTS/2.png">
+        <div class="space-y-6">
+            <h1 class="flex font-bold text-5xl gap-3 mt-20 text-black dk-text-white">
+                <span>Simple</span>
+                <span class="text-[#8A38F5] dk-text-white">Solutions!</span>
+            </h1>
+            <p class="font-semibold text-3xl text-gray-900 dk-text-white">
+                We understand that no two <br>
+                are alike. That's why we take the time to truly<br>
+                understand your unique goals, challenges,<br>
+                and vision.
+            </p>
+            <div class="space-x-8">
+                <button class="bg-[#FF9335] w-64 h-14 text-white text-2xl font-semibold rounded-xl">Get Started</button>
+                <button class="border-2 border-[#8A38F5] w-64 h-14 text-[#8A38F5] text-2xl font-semibold rounded-xl dk-text-white">Read More</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="Services" class="py-20 pb-40">
+    <div class="max-w-[1200px] mx-auto flex justify-between gap-10">
+        <div class="space-y-6">
+            <h1 class="flex font-semibold text-5xl gap-3 mt-20">
+                <span class="text-gray-900 dk-text-white">Our</span>
+                <span class="text-[#8A38F5] dk-text-white">Agency</span>
+            </h1>
+            <p class="text-slate-900 font-semibold text-3xl dk-text-white">
+                We believe in the power of data. Our<br>
+                analytics-driven approach allows<br>
+                us to make informed decisions<br>
+                turning data into insights.
+            </p>
+            <button class="bg-[#FF9335] w-64 h-14 text-white text-2xl font-semibold rounded-xl">Read More</button>
+        </div>
+        <img src="ASSET/UTS/3.png" class="w-[600px] h-96 mt-10">
+    </div>
+
+    <div class="mt-32 space-y-6">
+        <h1 class="flex justify-center font-semibold text-5xl gap-3">
+            <span class="text-gray-900 dk-text-white">What</span>
+            <span class="text-[#FF9335]">Clients</span>
+            <span class="text-gray-900 dk-text-white">Say!</span>
+        </h1>
+        <p class="mx-auto text-center max-w-3xl font-semibold text-3xl text-gray-500 dk-text-white">
+            See How Our Digital Marketing Agency Helped Clients Achieve Their Goals
+        </p>
+    </div>
+
+    <div class="flex max-w-[1200px] mx-auto gap-8 justify-between mt-16">
+        <div class="dk-card rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.4)] h-52 w-[370px] p-5">
+            <h1 class="flex flex-col">
+                <span class="text-[#FF9335] font-bold">Johnny Suh</span>
+                <span class="text-xl text-gray-500 font-semibold dk-text-white">Executive CEO</span>
+                <p class="text-base text-gray-500 font-semibold py-3 dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+            </h1>
+            <div class="flex text-[#FFD47D] gap-1 text-xl">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-400"></i><i class="fas fa-star text-gray-400"></i>
+            </div>
+        </div>
+        <div class="dk-card rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.4)] h-56 w-[370px] p-5">
+            <h1 class="flex flex-col">
+                <span class="text-[#FF9335] font-bold">Nashley Juan</span>
+                <span class="text-xl text-gray-500 font-semibold dk-text-white">Executive CEO</span>
+                <p class="text-base text-gray-500 font-semibold py-3 dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+            </h1>
+            <div class="flex text-[#FFD47D] gap-1 text-xl">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-400"></i>
+            </div>
+        </div>
+        <div class="dk-card rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.4)] h-52 w-[370px] p-5">
+            <h1 class="flex flex-col">
+                <span class="text-[#FF9335] font-bold">Mark Z.</span>
+                <span class="text-xl text-gray-500 font-semibold dk-text-white">Executive CEO</span>
+                <p class="text-base text-gray-500 font-semibold py-3 dk-text-white">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+            </h1>
+            <div class="flex text-[#FFD47D] gap-1 text-xl">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="relative">
+
+    <section id="Contact"
+        class="bg-[#FF9335] h-24 max-w-[1150px] w-full mx-auto rounded-2xl flex items-center justify-center absolute left-1/2 -translate-x-1/2 -top-12 z-10 shadow-xl">
+        <div class="flex justify-between w-full px-16 text-white">
+            <h1 class="text-4xl">Ready To Get Started?</h1>
+            <button onclick="openContactModal()" class="text-3xl border-2 border-white rounded-xl px-6">Contact Us</button>
+        </div>
+    </section>
+
+    <section id="Blog" class="py-20 h-[400px] pt-32 flex items-center justify-center" style="background-color: #FFD47D;">
+        <div class="flex gap-14">
+            <div class="flex items-center mr-20 space-x-6">
+                <img src="ASSET/UTS/Logo.png" class="h-16">
+                <span class="font-bold text-4xl text-[#8A38F5] dk-text-white">BzMe</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-semibold text-gray-800 dk-text-white">Company</h1>
+                <p class="text-xl text-gray-700 dk-text-white">About<br>Contact<br>Careers<br>Team</p>
+            </div>
+            <div>
+                <h1 class="text-2xl font-semibold text-gray-800 dk-text-white">Design</h1>
+                <p class="text-xl text-gray-700 dk-text-white">Find a Designer<br>Discover Inspiration<br>Pricing</p>
+            </div>
+            <div>
+                <h1 class="text-2xl font-semibold text-gray-800 dk-text-white">Support</h1>
+                <p class="text-xl text-gray-700 dk-text-white">Privacy Policy<br>Terms</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<style>
+    body.dark { background: blue;}
+    body.dark #navbar { background: blue; border-bottom: 1px solid #374151; }
+    body.dark #Home,
+    body.dark #Services { background: blue; border-bottom: 1px solid #374151; }
+    body.dark #About { background: blue !important; border-bottom: 1px solid #374151; }
+    body.dark #Blog { background: blue !important; }
+    body.dark .dk-text-white { color: #fff !important; }
+    body.dark .dk-card { background: #1f2937; }
+</style>
+
+<script>
+    let isDark = localStorage.theme === 'dark';
+    if (isDark) applyDark(true);
+
+    function toggleDark() {
+        isDark = !isDark;
+        localStorage.theme = isDark ? 'dark' : 'light';
+        applyDark(isDark);
+    }
+
+    function applyDark(dark) {
+        document.body.classList.toggle('dark', dark);
+        const btn   = document.getElementById('themeBtn');
+        const thumb = document.getElementById('thumbIcon');
+        if (dark) {
+            btn.classList.replace('bg-gray-200', 'bg-[#8A38F5]');
+            thumb.style.transform = 'translateX(28px)';
+        } else {
+            btn.classList.replace('bg-[#8A38F5]', 'bg-gray-200');
+            thumb.style.transform = 'translateX(0)';
+        }
+    }
+
+    function openModal() {
+        document.getElementById('signupForm').classList.remove('hidden');
+        document.getElementById('successMsg').classList.add('hidden');
+        ['fullname','email','password','confirmPassword'].forEach(id => {
+            document.getElementById(id).value = '';
+            document.getElementById('err-' + id).classList.add('hidden');
+        });
+        document.getElementById('signupModal').classList.replace('hidden','flex');
+    }
+
+    function closeModal() {
+        document.getElementById('signupModal').classList.replace('flex','hidden');
+    }
+
+    document.getElementById('signupModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    function validateSignup() {
+        const name    = document.getElementById('fullname').value.trim();
+        const email   = document.getElementById('email').value.trim();
+        const pass    = document.getElementById('password').value;
+        const confirm = document.getElementById('confirmPassword').value;
+        let valid = true;
+
+        function setErr(id, show) {
+            document.getElementById('err-' + id).classList.toggle('hidden', !show);
+            if (show) valid = false;
+        }
+
+        setErr('fullname',        name === '');
+        setErr('email',           email === '' || !email.includes('@') || !email.includes('.'));
+        setErr('password',        pass.length < 8);
+        setErr('confirmPassword', confirm !== pass || confirm === '');
+
+        if (valid) {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+        }
+    }
+
+    function openContactModal() {
+    document.getElementById('contactForm').style.display = 'flex';
+    document.getElementById('contactSuccess').classList.add('hidden');
+    document.getElementById('contactModal').classList.replace('hidden','flex');
+}
+
+    function closeContactModal() {
+        document.getElementById('contactModal').classList.replace('flex','hidden');
+        ['c-name','c-email','c-msg'].forEach(id => document.getElementById(id).value = '');
+        ['err-name','err-cemail','err-msg'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    document.getElementById('contactModal').addEventListener('click', function(e) {
+        if (e.target === this) closeContactModal();
+    });
+
+    function submitContact() {
+        const name  = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const msg   = document.getElementById('c-msg').value.trim();
+        let ok = true;
+
+        ['err-name','err-cemail','err-msg'].forEach(id => document.getElementById(id).classList.add('hidden'));
+
+        if (!name)  { document.getElementById('err-name').classList.remove('hidden');  ok = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('err-cemail').classList.remove('hidden'); ok = false; }
+        if (!msg)   { document.getElementById('err-msg').classList.remove('hidden');   ok = false; }
+
+        if (ok) {
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('contactSuccess').classList.remove('hidden');
+        }
+    } 
+</script>
+
+</body>
+</html>
