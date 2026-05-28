@@ -1,0 +1,228 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nomad Nomad Cafe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfaf6;
+    color: #4b3832;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #fffaf3cc;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 50px;
+    z-index: 1000;
+}
+
+.navbar h1 {
+    color: #6f4e37;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #4b3832;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #c97b63;
+}
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #f3e5d8, #fff);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 80px;
+}
+
+.hero-text h2 {
+    font-size: 45px;
+    color: #6f4e37;
+}
+
+.hero-text p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.hero img {
+    width: 300px;
+    border-radius: 20px;
+}
+
+.section {
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-bottom: 30px;
+    color: #6f4e37;
+}
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.menu-card {
+    width: 250px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+.menu-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #c97b63;
+    font-weight: bold;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.gallery img {
+    width: 220px;
+    border-radius: 15px;
+}
+
+footer {
+    background: #f3e5d8;
+    text-align: center;
+    padding: 30px;
+}
+
+footer img {
+    width: 40px;
+    margin: 10px;
+}
+
+.spacer {
+    height: 70px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>Nomad Cafe</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+    </ul>
+</div>
+
+<div class="spacer"></div>
+
+<div class="hero">
+    <div class="hero-text">
+        <h2>Temukan Sudut Nyamanmu</h2>
+        <p>Tempat terbaik untuk menikmati kopi, mengerjakan tugas dan bersantai.</p>
+    </div>
+    <img src="logo nomad.jpeg">
+</div>
+
+<div class="section" id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-container">
+
+        <div class="menu-card">
+            <img src="lattee.jpeg">
+            <h3>Latte</h3>
+            <p>Kopi susu creamy dengan rasa lembut</p>
+            <p class="price">Rp 25.000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="cappuccino.jpeg">
+            <h3>Cappuccino</h3>
+            <p>Perpaduan espresso dan foam susu</p>
+            <p class="price">Rp 28.000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="croisant.jpeg">
+            <h3>Croissant</h3>
+            <p>Pastry renyah dan buttery</p>
+            <p class="price">Rp 20.000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="cheascake.jpeg">
+            <h3>Cheesecake</h3>
+            <p>Kue lembut dengan rasa creamy</p>
+            <p class="price">Rp 30.000</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="about">
+    <h2>About Us</h2>
+    <p>
+       Nomad Nomad Cafe adalah tempat cozy dengan suasana hangat yang cocok untuk bersantai, bekerja, atau berkumpul bersama. Dengan pilihan kopi berkualitas dan hidangan lezat, kami hadir untuk menemani setiap momen harimu.
+    </p>
+</div>
+
+<div class="section" id="gallery">
+    <h2>Our Space</h2>
+    <div class="gallery">
+        <img src="depan.jpeg">
+        <img src="dalam.jpeg">
+        <img src="toilet.jpeg">
+    </div>
+</div>
+
+<footer>
+    <div>
+        <h2>Nomad Nomad Cafe </h2>
+    </div>
+
+    <p>© 2026 Nomad Nomad Cafe</p>
+</footer>
+
+</body>
+</html>              
