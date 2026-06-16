@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glad2Glow - Skincare untuk Kulit Berjerawat</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #dff6e3; /* hijau soft */
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        position: sticky;
+        top: 0;
+        background: #dff6e3;
+        z-index: 1000;
+    }
+
+    nav h1 {
+        color: #2d6a4f;
+        font-size: 28px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #333;
+        margin-left: 25px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+ 
+    nav a:hover {
+        color: #2d6a4f;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .hero-text h2 {
+        font-size: 42px;
+        color: #2d6a4f;
+        margin-bottom: 20px;
+    }
+
+    .hero-text p {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        background-color: #2d6a4f;
+        color: white;
+        padding: 14px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #1b422d;
+        transform: translateY(-3px);
+    }
+
+    .hero img {
+        width: 400px;
+        border-radius: 50%;
+        margin-top: 20px;
+    }
+
+    .products {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .product {
+        text-align: center;
+        max-width: 250px;
+    }
+
+    .product img {
+        width: 200px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        transition: transform 0.3s;
+    }
+
+    .product img:hover {
+        transform: scale(1.05);
+    }
+
+    .product h3 {
+        color: #2d6a4f;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .product p {
+        color: #555;
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .product a {
+        background-color: #2d6a4f;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .product a:hover {
+        background-color: #1b422d;
+    }
+
+    .cta {
+        background: #2d6a4f;
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+        border-radius: 25px;
+        margin: 50px ;
+    }
+
+    .cta h2 {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    .cta a {
+        background: white;
+        color: #2d6a4f;
+        padding: 14px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .cta a:hover {
+        background: #c9f2e7;
+    }
+
+    .kontak p {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .products {
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <h1>Glad2Glow Acne</h1>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#produk">Produk</a>
+            <a href="#kontak">Kontak</a>
+        </div>  
+    </nav>
+
+    <section id="home">
+        <div class="hero">
+            <div class="hero-text">
+                <h2>Rahasia Kulit Sehat & Glowing</h2>
+                <p>Skincare yang dirancang khusus untuk mengatasi jerawat dan kemerahan</p>
+                <a href="#" class="btn">Beli Sekarang</a>
+            </div>
+            <img src="gambar glad2glow.webp" alt="Produk Skincare">
+        </div>
+    </section>
+
+    <section id="produk">
+        <h2 style="text-align:center; color:#2d6a4f; margin-bottom:40px;">Produk Kami</h2>
+        <div class="products">
+            <div class="product">
+                <img src="gambar mois.png" alt="Moisturizer">
+                <h3>Moisturizer Acne Glad2glow Hijau</h3>
+                <p>Pelembab ringan untuk menenangkan kemerahan dan merawat kulit berjerawat.</p>
+                <a href="#">Beli Sekarang</a>
+            </div>
+            <div class="product">
+                <img src="gambar serum.webp" alt="Serum Wajah">
+                <h3>Serum Acne Glad2glow Hijau</h3>
+                <p>Serum menenangkan kemerahan dan memudarkan bekas jerawat.</p>
+                <a href="#">Beli Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2 style="text-align:center; color:#2d6a4f; margin-bottom:40px;">Kontak Kami</h2>
+        <div class="kontak" style="text-align:center;">
+            <p>Email: @Glad2Glow.com</p>
+            <p>Telepon: 085748945344</p>
+            <p>Alamat: Jl.Hayam wuruk</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Mulai Perawatan Kulitmu Sekarang</h2>
+        <a href="#">Pesan Sekarang</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Glad2Glow.</p>
+    </footer>
+</div>
+
+</body>
+</html>
