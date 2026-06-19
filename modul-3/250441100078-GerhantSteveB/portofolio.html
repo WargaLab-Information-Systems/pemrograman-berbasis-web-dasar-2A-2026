@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-6 bg-gray-900 sticky top-0 z-50">
+    <h1 class="font-bold text-xl">Portofolio</h1>
+    <ul class="flex gap-6 text-gray-300">
+      <li><a href="#home" class="hover:text-white">Home</a></li>
+      <li><a href="#about" class="hover:text-white">About</a></li>
+      <li><a href="#contact" class="hover:text-white">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="min-h-screen flex items-center px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+      <!-- Text -->
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+          Hi, I'm <span class="text-blue-500">Gerhant</span>
+        </h1>
+        <p class="text-gray-400 mb-6">
+          Saya Mahasiswa Sistem Informasi Universitas Trunojoyo Madura
+        </p>
+
+        <div class="flex gap-4">
+          <a href="#contact" class="bg-blue-500 px-6 py-3 rounded-lg hover:bg-blue-600 transition">
+            Contact
+          </a>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="flex justify-center">
+        <div class="w-72 h-72 rounded-2xl bg-gradient-to-tr from-blue-500 to-purple-500 p-1">
+          <img src="almet latar biru.jpeg"
+            class="rounded-2xl w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="px-6 py-16 bg-gray-800">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">About Me</h2>
+      <p class="text-gray-400 leading-relaxed">
+        Halo! Saya adalah mahasiswa Universitas Trunojoyo Madura, jurusan Sistem Informasi.
+        Saya adalah seseorang yang suka mengeksplorasi dunia teknologi. Saya mencoba membuat
+         tampilan website yang menarik sekaligus fungsional. Bagi saya, belajar adalah proses
+        yang tidak pernah berhenti, dan saya selalu tertarik mencoba hal-hal baru untuk meningkatkan skill saya.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+<section class="px-6 py-16">
+  <h2 class="text-3xl font-bold text-center mb-10">Skills</h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    
+    <div class="bg-gray-800 p-6 rounded-xl text-center hover:scale-105 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" 
+           alt="HTML" class="w-16 h-16 mx-auto mb-4">
+      <p>HTML</p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl text-center hover:scale-105 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" 
+           alt="CSS" class="w-16 h-16 mx-auto mb-4">
+      <p>CSS</p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl text-center hover:scale-105 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" 
+           alt="Hardware" class="w-16 h-16 mx-auto mb-4">
+      <p>Computer Hardware</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Contact -->
+  <section id="contact" class="px-6 py-16 text-center bg-gray-800">
+    <h2 class="text-3xl font-bold mb-6">Contact Me</h2>
+    <p class="text-gray-400 mb-4">Email: gerhant@email.com</p>
+    <p class="text-gray-400 mb-4">Whatsapp: 62+ 821-3985-9995</p>
+    <a href="https://wa.me/6282139859995" class="bg-blue-500 px-6 py-3 rounded-lg hover:bg-blue-600 transition">Kirim Pesan</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-6 text-gray-500">
+    © 2026 Gerhant Portfolio
+  </footer>
+
+</body>
+</html>
