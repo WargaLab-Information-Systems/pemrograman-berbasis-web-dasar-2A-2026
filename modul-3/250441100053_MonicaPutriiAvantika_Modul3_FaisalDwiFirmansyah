@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial- scale=1.0">
+<title>Portfolio Monica</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style> html {
+scroll-behavior: smooth;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+<nav class="bg-gray-800 fixed w-full top-0 shadow-lg z-50">
+<div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+<h1 class="text-xl font-bold text-blue-400">Monica Putri Avantika</h1>
+<ul class="flex gap-6">
+<li><a href="#about" class="hover:text-blue- 400">About</a></li>
+ 
+<li><a href="#skills" class="hover:text-blue- 400">Skills</a></li>
+<li><a href="#education" class="hover:text-blue- 400">Education</a></li>
+<li><a href="#contact" class="hover:text-blue- 400">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="h-screen flex items-center justify-center text- center px-4 ">
+<div>
+<img src="foto.jpeg"
+class="w-40 h-40 object-cover rounded-full mx-auto mb-4 border-4 border-blue-400">
+<h1 class="text-4xl md:text-5xl font-bold">Monica Putri Avantika</h1>
+<p class="text-gray-400 mt-2">Sistem Informasi| Teknik</p>
+</div>
+</section>
+
+<section id="about" class="py-16 px-6 bg-gray-800">
+<div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items- center">
+
+<div>
+<h2 class="text-3xl font-bold mb-4">Profile</h2>
+<p class="text-gray-300">
+Perkenalkan Nama Saya Monica Putri Avantika. Saya adalah mahasiswa semester 2.
+Prodi Sistem Informasi Fakultas Teknik. Saya berkuliah di Universitas Trunodjoyo Madura
+</p>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl shadow-lg">
+<h3 class="font-bold mb-3">Informasi</h3>
+<p>Email: monicaavantika@email.com</p>
+<p>No HP: 085646456580</p>
+<p>Alamat: Ds.Sonobekel Dsn.Sonobekel Kec.Tanjunganom Kab.Nganjuk</p>
+</div>
+
+</div>
+</section>
+ 
+<section id="skills" class="py-16 px-6">
+<h2 class="text-3xl font-bold text-center mb-10">Skills</h2>
+
+<div class="flex flex-wrap justify-center gap-6">
+<div class="bg-gray-800 px-6 py-3 rounded-full hover:scale-105 transition">HTML</div>
+<div class="bg-gray-800 px-6 py-3 rounded-full hover:scale-105 transition">Install Windows</div>
+</div>
+</section>
+
+<section id="education" class="py-16 px-6 bg-gray-800">
+<h2 class="text-3xl font-bold text-center mb-10">Education</h2>
+
+<div class="max-w-4xl mx-auto space-y-4">
+<div class="bg-gray-900 p-4 rounded shadow">
+<h3 class="font-semibold">Universitas Trunodjoyo Madura</h3>
+<p class="text-sm text-gray-400">2025 - Sekarang</p>
+<p>Sistem Informasi</p>
+</div>
+
+<div class="bg-gray-900 p-4 rounded shadow">
+<h3 class="font-semibold">SMK Kosgoro</h3>
+<p class="text-sm text-gray-400">2019 - 2022</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-16 px-6 text-center">
+<h2 class="text-3xl font-bold mb-6">Contact</h2>
+<p class="text-gray-300 mb-4">Email: monicaavantika@gmail.com</p>
+
+<div class="flex justify-center gap-4">
+<button class="bg-blue-500 px-6 py-2 rounded hover:bg-blue- 600">WhatsApp</button>
+<button class="bg-gray-700 px-6 py-2 rounded hover:bg-gray- 600">Instagram</button>
+</div>
+</section>
+
+<footer class="bg-gray-800 text-center p-4 text-gray-500">
+© 2026 Monica Putri Avantika | Portfolio
+</footer>
+
+</body>
+</html>
+ 
+4.2.2	Source Code Soal No. 2
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile Desa Sonobekel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<nav class="bg-gray-800 text-white p-4 flex justify-between fixed top-0 w-full z-50 shadow-lg">
+<h1 class="font-bold text-xl text-blue-400">Desa Sonobekel</h1>
+<ul class="flex gap-6">
+<li class="hover:text-blue-400 cursor-pointer">Home</li>
+<li class="hover:text-blue-400 cursor-pointer"><a href="tentang.html">Tentang</a></li>
+<li class="hover:text-blue-400 cursor-pointer"><a href="potensi.html">Potensi</a></li>
+</ul>
+</nav>
+<section class="h-screen relative flex items-center justify-center text-center pt-20">
+
+<div class="absolute inset-0">
+<img src="sonobekel.jpeg"
+class="w-full h-full object-cover">
+</div>
+
+
+<h1 class="relative text-4xl md:text-5xl font-bold text-blue- 400">
+Selamat Datang di Desa Sonobekel!!!
+</h1>
+
+</section>
+
+<footer class="bg-gray-800 text-center p-4 text-gray-400">
+© 2026 Desa Sonobekel
+</footer>
+
+</body>
+</html> BAGIAN TENTANG
+<!DOCTYPE html>
+ 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial- scale=1.0">
+<title>Document</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-800">
+<section class="p-10 text-center ">
+<h2 class="text-2xl font-bold mb-3 text-blue-400">Tentang Desa</h2>
+<p class="text-gray-300">
+Desa Sonobekel merupakan salah satu desa yang terletak di Kecamatan Tanjunganom, Kabupaten Nganjuk, Jawa Timur. Desa ini dikenal sebagai daerah yang memiliki suasana yang asri, nyaman, dan masih kental dengan nilai-nilai kebersamaan masyarakatnya. Lingkungan desa yang tenang menjadikan Sonobekel sebagai tempat tinggal yang aman dan damai.
+
+Sebagian besar masyarakat Desa Sonobekel bermata pencaharian sebagai petani dan pelaku usaha kecil. Hasil pertanian seperti padi dan palawija menjadi sumber utama penghasilan warga. Selain itu, terdapat juga aktivitas usaha rumahan yang membantu meningkatkan perekonomian masyarakat setempat.
+
+Dalam kehidupan sosial, masyarakat Desa Sonobekel masih menjunjung tinggi nilai gotong royong. Kegiatan seperti kerja bakti, acara keagamaan, dan kegiatan sosial lainnya rutin dilakukan untuk menjaga kerukunan antar warga. Hal ini menunjukkan bahwa hubungan antar masyarakat di desa ini sangat harmonis.
+
+Desa Sonobekel juga memiliki potensi untuk terus berkembang, baik di bidang pertanian, pendidikan, maupun teknologi. Dengan adanya generasi muda yang aktif dan kreatif, diharapkan desa ini dapat semakin maju tanpa meninggalkan nilai-nilai budaya yang sudah ada.
+</p>
+</section>
+</body>
+</html>
+
+BAGIAN POTENSI
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial- scale=1.0">
+<title>Document</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<section class="p-10 bg-gray-800">
+<h2 class="text-2xl font-bold text-center mb-6 text-blue- 400">Potensi Desa</h2>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-gray-700 p-4 rounded shadow hover:scale-105 transition">Pertanian</div>
+<div class="bg-gray-700 p-4 rounded shadow hover:scale-105 transition">Lingkungan & Pengelolaan Sampah</div>
+<div class="bg-gray-700 p-4 rounded shadow hover:scale-105 transition">Budaya</div>
+</div>
+</section>
+</body>
+</html>
+
+
+
